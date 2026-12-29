@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it down? South Farm Road crossing, Worthing</title>
+<meta name="description" content="Live barrier forecast for the South Farm Road level crossing in Worthing, with commentary from a seagull.">
+<meta property="og:title" content="Is South Farm Road down?">
+<meta property="og:description" content="Probably. Live barrier forecast, with commentary from a seagull.">
+<meta name="theme-color" content="#a9dcec">
+<link rel="icon" id="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffcf24'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Overpass:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root { --sky:#a9dcec; --ink:#17324d; --road:#3d4650; --red:#d3202a; --green:#27a567; --chip:#ffcf24; }
+* { box-sizing:border-box; margin:0; }
+body { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:var(--road); color:#fff; font:500 1.125rem/1.45 Overpass,system-ui,sans-serif; overflow-x:hidden; }
+.wrap { width:min(100% - 2.5rem, 600px); margin-inline:auto; }
+
+.sky { background:linear-gradient(#a9dcec 35%, #e6f6f3 82%); color:var(--ink); padding-top:1.5rem; }
+.place { font-weight:800; }
+h1 { font:400 clamp(2.7rem, 13.5vw, 5.4rem)/1 "Bowlby One",Impact,sans-serif; margin:.5rem 0 .6rem; }
+.count { font-size:1.3rem; font-weight:800; font-variant-numeric:tabular-nums; min-height:1.45em; }
+.blame { min-height:2.9em; }
+
+.scene { position:relative; margin-top:1.9rem; }
+.scene svg { display:block; width:100%; overflow:visible; }
+.bubble { position:absolute; right:0; top:0; width:67%; min-height:5.2rem; display:grid; align-items:center; background:#fff; border-radius:1.2rem; padding:.7rem 1rem .6rem; line-height:1.3; }
+.bubble::after { content:""; position:absolute; right:13%; bottom:-15px; border:solid transparent; border-width:16px 16px 0 4px; border-top-color:#fff; }
+.gull { position:absolute; right:0; bottom:0; width:30%; height:40%; background:none; border:0; cursor:pointer; border-radius:1rem; }
+
+.arm { transform-box:view-box; transform-origin:42px 186px; transform:rotate(-22deg); transition:transform 2.2s cubic-bezier(.5,0,.4,1); }
+[data-state=open] .arm { transform:rotate(-80deg); }
+[data-state=closed] .arm { transform:rotate(0); }
+.lamp { fill:#5b1a1e; stroke:transparent; stroke-width:6; }
+[data-state=closed] .lamp { animation:flash 1s steps(1) infinite; }
+[data-state=closed] .lamp.b { animation-delay:-.5s; }
+@keyframes flash { 50% { fill:#ff3b3b; stroke:#ff3b3b66; } }
+.train { transform:translateX(-1900px); }
+.train.go { animation:choo 5s linear; }
+@keyframes choo { from { transform:translateX(-1900px); } to { transform:translateX(1300px); } }
+
+/* One 7s loop: hold the chip, dip, fling it, watch it, catch it, look smug. */
+.head { transform-origin:-14px -62px; animation:head 7s ease-in-out infinite; }
+.jaw { transform-origin:-29px -69px; animation:jaw 7s ease-in-out infinite; }
+.chipUp { animation:chipUp 7s infinite; }
+.chipSpin { transform-origin:-47px -70px; animation:chipSpin 7s linear infinite; }
+.breathe { transform-origin:0 -16px; animation:breathe 3.5s ease-in-out infinite; }
+.eye { transform-origin:-22px -77px; animation:blink 4.3s infinite; }
+.wing { transform-origin:0 -42px; animation:shuffle 7s ease-in-out infinite; }
+[data-state=closed] .foot { transform-origin:-5px -14px; animation:tap .7s ease-in-out infinite; }
+.bird.hop { animation:hop .7s ease-out; }
+.bird.hop .wing { animation:flap .23s ease-in-out 3; }
+@keyframes head { 0%,10%,44%,100% { transform:none; } 16%,36% { transform:rotate(-7deg); } 49% { transform:rotate(-14deg); } 53%,64% { transform:rotate(20deg); } 69% { transform:rotate(6deg); } 73% { transform:rotate(-6deg); } 77% { transform:rotate(4deg); } 81% { transform:none; } }
+@keyframes jaw { 0%,50%,69%,100% { transform:none; } 53%,66% { transform:rotate(-24deg); } }
+@keyframes chipUp { 0%,51% { transform:none; animation-timing-function:cubic-bezier(.2,.6,.4,1); } 59.5% { transform:translateY(-34px); animation-timing-function:cubic-bezier(.6,0,.8,.4); } 68%,100% { transform:none; } }
+@keyframes chipSpin { 0%,51% { transform:none; } 68%,100% { transform:rotate(-720deg); } }
+@keyframes breathe { 50% { transform:scale(1.012,1.025); } }
+@keyframes blink { 0%,95%,100% { transform:none; } 97.5% { transform:scaleY(.1); } }
+@keyframes shuffle { 0%,68%,82%,100% { transform:none; } 71%,77% { transform:rotate(-9deg); } 74% { transform:rotate(2deg); } }
+@keyframes tap { 0%,55%,100% { transform:none; } 25% { transform:rotate(16deg); } }
+@keyframes hop { 35% { transform:translateY(-16px); } 70% { transform:none; } 82% { transform:translateY(-4px); } }
+@keyframes flap { 50% { transform:rotate(-48deg); } }
+
+main { flex:1; padding:1.8rem 0 2rem; }
+.ask { display:flex; justify-content:space-between; gap:1rem; font-weight:800; font-size:1.2rem; }
+.track { position:relative; height:52px; margin-top:.7rem; }
+#bars { position:absolute; inset:8px 0; border-radius:8px; overflow:hidden; background:#69747f; }
+#bars i { position:absolute; inset-block:0; }
+.open { background:var(--green); }
+.closed { background:repeating-linear-gradient(115deg, var(--red) 0 12px, #fff 12px 24px); }
+input[type=range] { -webkit-appearance:none; appearance:none; position:absolute; left:-9px; width:calc(100% + 18px); height:52px; background:none; cursor:grab; margin:0; }
+input::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:52px; border-radius:9px; background:var(--chip); border:3px solid var(--ink); }
+input::-moz-range-thumb { width:18px; height:52px; box-sizing:border-box; border-radius:9px; background:var(--chip); border:3px solid var(--ink); }
+:focus-visible { outline:3px solid var(--chip); outline-offset:3px; }
+.gull:focus-visible { outline-color:var(--ink); }
+.scale { display:flex; justify-content:space-between; font-size:1rem; font-variant-numeric:tabular-nums; }
+.key span::before { content:""; display:inline-block; width:1.1em; height:.8em; border-radius:3px; margin-right:.35em; background:var(--green); }
+.key span + span { margin-left:.9em; }
+.key span + span::before { background:repeating-linear-gradient(115deg, var(--red) 0 4px, #fff 4px 8px); }
+.verdict { font-size:1.3rem; line-height:1.35; margin-top:1rem; min-height:2.7em; }
+footer { padding-bottom:1.5rem; font-size:1rem; color:#dfe5ea; }
+footer a { color:var(--chip); }
+@media (prefers-reduced-motion:reduce) {
+  .arm { transition:none; } .train.go, .head, .jaw, .chipUp, .chipSpin, .breathe, .eye, .wing, .bird.hop, .bird.hop .wing, [data-state=closed] .foot { animation:none; }
+  [data-state=closed] .lamp { animation:none; fill:#ff3b3b; }
+}
+</style>
+</head>
+<body data-state="unknown">
+<div class="sky">
+  <div class="wrap">
+    <p class="place">South Farm Road crossing, Worthing</p>
+    <h1 id="answer" aria-live="polite">Hang on…</h1>
+    <p class="count" id="count">Squinting down the tracks</p>
+    <p class="blame" id="blame"></p>
+    <div class="scene">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <defs>
+          <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#72c3cf"/><stop offset="1" stop-color="#3f9db4"/></linearGradient>
+          <g id="cloud"><path d="M0 0a13 13 0 0 1 14-13 20 20 0 0 1 37-3 14 14 0 0 1 21 7A10 10 0 0 1 80 0z" fill="#fff" opacity=".75"/></g>
+          <g id="hut" stroke="#17324d" stroke-width="2" stroke-linejoin="round"><path d="M3 0v-27h26V0z"/><path d="M10 0v-20h12V0z" fill="#fff"/><path d="M0-25 16-41 32-25z" fill="#fff"/></g>
+          <g id="huts"><use href="#hut" fill="#e8616a"/><use href="#hut" x="36" fill="#ffcf24"/><use href="#hut" x="72" fill="#4fb3a5"/><use href="#hut" x="108" fill="#5b8fd0"/></g>
+          <g id="car" stroke="#17324d" stroke-width="2.500" stroke-linejoin="round">
+            <path d="M18 184h38v8H18zM130 184h38v8h-38z" fill="#17324d"/>
+            <rect x="1" y="126" width="184" height="60" rx="7" fill="#fbfdfc"/>
+            <path d="M2.200 166h181.600v13a6 6 0 0 1-6 6H8.200a6 6 0 0 1-6-6z" fill="#1c7a5a" stroke="none"/>
+            <path d="M8 130.500h170" stroke="#cdd8dc" stroke-width="4" stroke-linecap="round"/>
+            <path d="M46 136h20v49H46zM120 136h20v49h-20z" fill="#8cc63f" stroke-width="2"/>
+            <path d="M12 139h27v20H12zM73 139h40v20H73zM147 139h27v20h-27z" fill="#bfe6ee" stroke-width="2"/>
+            <path d="M50 141h12v18H50zM124 141h12v18h-12z" fill="#bfe6ee" stroke-width="1.500"/>
+            <path d="M19 158a6 6 0 0 1 12 0zM80 158a6 6 0 0 1 12 0zM97 158a6 6 0 0 1 12 0zM156 158a6 6 0 0 1 12 0z" fill="#17324d" stroke="none"/>
+            <g fill="#17324d" stroke="none"><circle cx="25" cy="148" r="4"/><circle cx="86" cy="148" r="4"/><circle cx="103" cy="149" r="4"/><circle cx="162" cy="148" r="4"/></g>
+          </g>
+        </defs>
+        <!-- sky, sea, pier -->
+        <use href="#cloud" x="-210" y="40"/><use href="#cloud" x="470" y="70"/><use href="#cloud" x="-560" y="90"/><use href="#cloud" x="760" y="20"/>
+        <rect x="-2000" y="148" width="4400" height="36" fill="url(#sea)"/>
+        <path d="M-300 158h26M-150 166h34M-40 157h18M104 168h22M196 163h26M268 157h20M440 165h30M590 157h24M720 166h30" stroke="#d6f1f3" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#fff"><path d="M-126 150v-26l17 24zM-130 148v-18l-10 18z"/><path d="M-144 151h40l-6 7h-28z" fill="#d3202a"/></g>
+        <g stroke="#2f6f86" stroke-width="2" stroke-linejoin="round">
+          <path d="M94 141v19M112 141v19M130 141v19M148 141v19M166 141v19M184 141v19M202 141v19M220 141v19M238 141v19M256 141v19" fill="none"/>
+          <path d="M86 137h180v5H86z" fill="#e9f5f5"/>
+          <path d="M148 137v-9h30v9z" fill="#fdf6e0"/><path d="M145 128l18-7 18 7z" fill="#e8616a"/>
+          <path d="M218 137v-13h40v13z" fill="#fdf6e0"/><path d="M224 124a14 10 0 0 1 28 0z" fill="#4fb3a5"/>
+          <path d="M238 114v-9l8 3-8 3" fill="#ffcf24"/>
+          <path d="M225 129h5v4h-5zM235 129h6v8h-6zM246 129h5v4h-5z" fill="#2f6f86" stroke="none"/>
+        </g>
+        <!-- prom, tracks, road -->
+        <rect x="-2000" y="178" width="4400" height="8" fill="#e9d6a6"/>
+        <use href="#huts" x="-190" y="182"/><use href="#huts" x="-420" y="182"/><use href="#huts" x="440" y="182"/><use href="#huts" x="670" y="182"/>
+        <rect x="-2000" y="184" width="4400" height="23" fill="#a99a80"/>
+        <path d="M-2000 195.500H2400" stroke="#7b6750" stroke-width="15" stroke-dasharray="6 9"/>
+        <path d="M112 178h112l38 29H72z" fill="#3d4650"/>
+        <path d="M168 178v6M168 190v6M168 202v5" stroke="#fff" stroke-width="3"/>
+        <path d="M-2000 191H2400M-2000 201H2400" stroke="#dfe5e8" stroke-width="2.500"/>
+        <rect x="-2000" y="206" width="4400" height="56" fill="#3d4650"/>
+        <path d="M-2000 209H64M270 209H2400" stroke="#cfd5d8" stroke-width="6"/>
+        <!-- train -->
+        <g class="train" id="train">
+          <use href="#car"/><use href="#car" x="188"/>
+          <g transform="translate(376)" stroke="#17324d" stroke-width="2.500" stroke-linejoin="round">
+            <path d="M18 184h38v8H18zM130 184h38v8h-38z" fill="#17324d"/>
+            <path d="M8 126h140c30 2 46 24 52 46v8q0 6-6 6H8q-7 0-7-7v-46q0-7 7-7z" fill="#fbfdfc"/>
+            <path d="M2.200 166h195l1.600 7v6a6 6 0 0 1-6 6H8.200a6 6 0 0 1-6-6z" fill="#1c7a5a" stroke="none"/>
+            <path d="M46 136h20v49H46z" fill="#8cc63f" stroke-width="2"/><path d="M50 141h12v18H50z" fill="#bfe6ee" stroke-width="1.500"/>
+            <path d="M12 139h27v20H12zM73 139h40v20H73z" fill="#bfe6ee" stroke-width="2"/>
+            <path d="M152 134c18 4 28 14 34 26h-34z" fill="#17324d"/><path d="M160 141q9 4 14 12" fill="none" stroke="#bfe6ee"/>
+            <path d="M178 166h18l3 13q0 6-6 6h-15z" fill="#ffcf24" stroke-width="2"/><circle cx="191" cy="172" r="3" fill="#fff" stroke-width="1.500"/>
+          </g>
+        </g>
+        <!-- warning lights -->
+        <g stroke="#17324d" stroke-width="2.500">
+          <path d="M3 146h7v88H3z" fill="#e4eaec"/><path d="M-4 232h21v8H-4z" fill="#a7b4bf"/>
+          <rect x="-17" y="112" width="47" height="38" rx="6" fill="#fff"/>
+          <rect x="-14.500" y="114.500" width="42" height="33" rx="4" fill="none" stroke="#d3202a" stroke-width="3" stroke-dasharray="7 5"/>
+          <rect x="-11" y="118" width="35" height="26" rx="3" fill="#17324d" stroke="none"/>
+        </g>
+        <circle class="lamp" cx="-2.500" cy="126" r="6"/><circle class="lamp b" cx="15.500" cy="126" r="6"/><circle cx="6.500" cy="138" r="4" fill="#6b5a24"/>
+        <!-- barrier -->
+        <ellipse cx="44" cy="240" rx="25" ry="4" fill="#17324d" opacity=".4"/>
+        <g class="arm" stroke-linejoin="round">
+          <path d="M16 176h22v20H16z" fill="#a7b4bf" stroke="#17324d" stroke-width="2.500"/>
+          <path d="M34 178.500l214 3q3.500 4.500 0 9l-214 3z" fill="#fff"/>
+          <path d="M66 179l24 .3v13.400l-24 .3zM114 179.600l24 .3v12.200l-24 .3zM162 180.300l24 .3v10.800l-24 .3zM210 181l24 .3v9.400l-24 .3z" fill="#d3202a"/>
+          <path d="M34 190.500l214-2.500v2.500l-214 3z" fill="#17324d" opacity=".18"/>
+          <path d="M34 178.500l214 3q3.500 4.500 0 9l-214 3z" fill="none" stroke="#17324d" stroke-width="2.500"/>
+          <circle cx="240" cy="180" r="3.500" fill="#ff5a4d" stroke="#17324d" stroke-width="1.500"/>
+        </g>
+        <g stroke="#17324d" stroke-width="2.500"><path d="M28 238v-54q0-10 14-10t14 10v54z" fill="#f4f6f5"/><path d="M48 176.500q6 2 6 8v52h-7z" fill="#cfd8dc" stroke="none"/><path d="M34 208h13M34 214h13M34 220h13" stroke-linecap="round" stroke-width="2"/></g>
+        <circle cx="42" cy="186" r="6.500" fill="#ffcf24" stroke="#17324d" stroke-width="2.500"/>
+        <!-- gull, drawn from its feet: outline first, then fills, so the neck joins cleanly -->
+        <g transform="translate(338 250)" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="6" cy="1" rx="34" ry="4" fill="#17324d" opacity=".45"/>
+          <g id="bird" class="bird">
+            <g fill="#f3a08e" stroke="#17324d" stroke-width="2"><path d="M10-20h4V-4l3 4H-3l13-5z"/><path class="foot" d="M-7-20h4V-4l3 4h-20l13-5z"/></g>
+            <g class="breathe">
+              <g stroke="#17324d" stroke-width="5.500" fill="#17324d"><path d="M-31-68C-37-44-34-17-5-16 18-15 38-25 56-38 38-41 18-46 8-54 0-60-3-66-4-74z"/><circle class="head" cx="-18" cy="-74" r="14.500"/></g>
+              <path d="M-31-68C-37-44-34-17-5-16 18-15 38-25 56-38 38-41 18-46 8-54 0-60-3-66-4-74z" fill="#fff"/>
+              <path d="M-33-44C-32-26-24-17-5-16 10-15.500 24-19 36-25 14-20-18-20-33-44z" fill="#d5e2ea"/>
+              <g class="wing" stroke="#17324d" stroke-width="2.500">
+                <path d="M-8-44C2-55 24-47 66-39 48-26 16-18 0-28-8-33-12-39-8-44z" fill="#9db1c0"/>
+                <path d="M40-44.500 72-38 44-29q5-8-4-15.500z" fill="#17324d"/><circle cx="58" cy="-38.500" r="1.800" fill="#fff" stroke="none"/><circle cx="50" cy="-36" r="1.800" fill="#fff" stroke="none"/>
+                <path d="M4-34q14 5 28-1M2-41q14 4 26 1" fill="none" stroke="#7189a0" stroke-width="2"/>
+              </g>
+              <g class="head">
+                <circle cx="-18" cy="-74" r="14.500" fill="#fff"/>
+                <path class="jaw" d="M-29-70l-17 2q-2 3 2 4l16-1z" fill="#f0a81f" stroke="#17324d" stroke-width="2"/>
+                <g class="chipUp"><g class="chipSpin"><path d="M-56-85l8-2.500 10 32-8 2.500z" fill="#ffe07a" stroke="#17324d" stroke-width="2"/><path d="M-51.500-82l8 25.500" stroke="#fff6cf" stroke-width="1.500"/></g></g>
+                <path d="M-30-79q-14 0-23 7-2 4 1 7 4-3 8-3l14-1z" fill="#ffc531" stroke="#17324d" stroke-width="2"/>
+                <circle cx="-46" cy="-71" r="1.800" fill="#d3202a"/>
+                <g class="eye"><circle cx="-22" cy="-77" r="4.200" fill="#ffe07a" stroke="#17324d" stroke-width="1.500"/><circle cx="-23" cy="-77" r="2" fill="#17324d"/></g>
+                <path class="brow" d="M-29-82l12-3" stroke="#17324d" stroke-width="3"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <p class="bubble" id="joke">Got any chips?</p>
+      <button class="gull" id="gull" aria-label="Ask the seagull for another opinion"></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <label class="ask" for="mins"><span>I'll be there in</span><output id="minsOut" for="mins"></output></label>
+  <div class="track"><div id="bars"></div><input type="range" id="mins" min="0" max="30" value="6"></div>
+  <div class="scale"><span id="t0">Now</span><span class="key"><span>Up</span><span>Down</span></span><span id="t1">+30 min</span></div>
+  <p class="verdict" id="verdict"></p>
+</main>
+
+<footer class="wrap">
+  <p>It's a forecast and it can be wrong. Always follow the actual lights and barriers, never a website or a seagull. Data from <a href="https://mindthegates.uk/crossing/worthing">Mind the Gates</a>.</p>
+</footer>
+
+<script>
+const API = 'https://mindthegates.uk/api/v1/crossing/worthing?horizon=60';
+const MIN = 60000, SPAN = 30 * MIN;
+const $ = id => document.getElementById(id);
+const JOKES = {
+  closed: [
+    "Three minutes, they said. I was an egg.",
+    "Turn your engine off. Open a window. Let me see your lunch.",
+    "Still moving faster than Teville Gate.",
+    "You could've gone via Broadwater Bridge. You always say that.",
+    "People have met, married and divorced in this queue.",
+    "The train's gone. The barrier's just enjoying itself now.",
+    "I can cross whenever I like. Wings. Look into it."
+  ],
+  open: [
+    "Up? In this economy?",
+    "Quick, take a photo. Nobody will believe you.",
+    "Don't get used to it.",
+    "I've told the signaller you're coming. Should be down shortly.",
+    "Lovely day for it. Shame if someone sent a train.",
+    "No queue? I had a whole buffet planned."
+  ],
+  unknown: ["Don't look at me, I'm a seagull.", "Try looking out of the window.", "My sources have gone quiet. Got any chips?"]
+};
+let data = null, fetchedAt = 0, segs = [], shown = null, jokeN = 0, lastTrain = null, busy = false, failed = false;
+
+const clock = t => new Date(t).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/London' });
+const mins = ms => { const n = Math.max(1, Math.round(ms / MIN)); return n + (n === 1 ? ' minute' : ' minutes'); };
+const fresh = () => data && Date.now() - fetchedAt < 2 * MIN && Date.now() - Date.parse(data.generated_at) < 5 * MIN;
+
+async function load() {
+  if (busy) return;
+  busy = true;
+  try {
+    const r = await fetch(API, { signal: AbortSignal.timeout(12000) });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    segs = d.timeline.map(s => ({ ...s, a: Date.parse(s.start), b: Date.parse(s.end) }));
+    data = d; fetchedAt = Date.now(); failed = false;
+  } catch (e) { failed = true; }
+  busy = false;
+  render();
+}
+
+function joke(state) {
+  const list = JOKES[state];
+  $('joke').textContent = list[jokeN++ % list.length];
+}
+
+function play(id, name) {
+  const el = $(id);
+  el.classList.remove(name); el.getBoundingClientRect(); el.classList.add(name);
+}
+const choo = () => play('train', 'go');
+
+function render() {
+  if (!data && !failed) return;
+  const now = Date.now(), ok = fresh();
+  const state = ok && ['open', 'closed'].includes(data.status.state) ? data.status.state : 'unknown';
+
+  if (state !== shown) {
+    shown = state;
+    document.body.dataset.state = state;
+    $('answer').textContent = { open:"It's up!", closed:'Down. Obviously.', unknown:'No idea.' }[state];
+    document.title = { open:'Up', closed:'Down', unknown:'No idea' }[state] + ': South Farm Road crossing, Worthing';
+    const c = { open:'27a567', closed:'d3202a', unknown:'ffcf24' }[state];
+    $('icon').href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23${c}'/%3E%3C/svg%3E`;
+    joke(state);
+    if (state === 'closed') choo();
+  }
+
+  if (state === 'unknown') {
+    $('count').textContent = "Can't get a forecast right now";
+    $('blame').textContent = 'Trying again every 20 seconds.';
+  } else {
+    const left = Math.ceil((Date.parse(data.status.until) - now) / 1000);
+    const verb = state === 'open' ? 'Coming down' : 'Lifting';
+    $('count').textContent = !(left > 0) ? verb + ' any moment now'
+      : `${verb} in ~${left >= 60 ? Math.floor(left / 60) + ' min ' : ''}${left % 60} sec`;
+    const train = data.trains.find(t => !t.cancelled && Date.parse(t.at) > now - 15000);
+    $('blame').textContent = train
+      ? `${state === 'open' ? 'Next culprit' : 'Blame'}: the ${train.origin} to ${train.destination} train, passing ~${clock(train.at)}.` : '';
+    if (train && Math.abs(Date.parse(train.at) - now) < 3000 && lastTrain !== train.headcode) { lastTrain = train.headcode; choo(); }
+  }
+  plan(now, state !== 'unknown');
+}
+
+function plan(now, ok) {
+  const m = +$('mins').value, at = now + m * MIN;
+  $('minsOut').textContent = `${m} min`;
+  $('mins').setAttribute('aria-valuetext', m ? `${m} minutes, arriving ${clock(at)}` : 'Now');
+  $('t1').textContent = clock(now + SPAN);
+  $('bars').replaceChildren(...(ok ? segs : []).filter(s => s.b > now && s.a < now + SPAN && s.state !== 'unknown').map(s => {
+    const el = document.createElement('i'), a = Math.max(0, s.a - now) / SPAN, b = Math.min(SPAN, s.b - now) / SPAN;
+    el.className = s.state;
+    el.style.cssText = `left:${a * 100}%;width:${(b - a) * 100}%`;
+    return el;
+  }));
+
+  const i = segs.findIndex(s => s.a <= at && s.b > at), s = segs[i];
+  let v;
+  if (!ok || !s || s.state === 'unknown') v = 'No forecast for then. Bring a book.';
+  else if (s.state === 'open') {
+    v = s.marginal || s.b - at < MIN
+      ? `Arriving ${clock(at)}, it's touch and go. Assume it'll drop just as you get there.`
+      : `Arriving ${clock(at)}, it should be up. Act casual.`;
+  } else {
+    const wait = s.b - at, last = i === segs.length - 1;
+    v = `Arriving ${clock(at)}, it should be down for ${last ? 'at least ' : 'about '}${mins(wait)}. `;
+    v += last ? 'Pack a sandwich.' : m === 0 ? 'Good time to ring your mum.' : `Stay on the sofa for ${wait > MIN ? 'that long' : 'a minute'} instead.`;
+  }
+  if ($('verdict').textContent !== v) $('verdict').textContent = v;
+}
+
+try { const m = localStorage.getItem('mins'); if (m !== null) $('mins').value = m; } catch (e) {}
+$('mins').addEventListener('input', () => {
+  try { localStorage.setItem('mins', $('mins').value); } catch (e) {}
+  plan(Date.now(), shown === 'open' || shown === 'closed');
+});
+$('gull').addEventListener('click', () => { joke(shown || 'unknown'); play('bird', 'hop'); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+plan(Date.now(), false);
+$('verdict').textContent = 'Checking the forecast…';
+load();
+setInterval(() => { if (!document.hidden) load(); }, 20000);
+setInterval(render, 1000);
+</script>
+</body>
+</html>
